@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulatore di Dado a 40 Facce - Catalogo Hyperion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #risultato {
+            margin: 20px auto;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+            max-width: 90%;
+            text-align: left;
+        }
+        #domanda {
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulatore di Dado a 40 Facce</h1>
+    <h2>Catalogo Hyperion</h2>
+    <button onclick="tiraDado()">Lancia il dado</button>
+    <div id="risultato"></div>
+
+    <script>
+        // Lista delle 40 voci del Catalogo Hyperion
+        const vociHyperion = [
+            "Interconnessione Quantica del Pensiero",
+            "Resonanza delle Ombre",
+            "Modello Metafisico dell'Intersezione Temporale",
+            "Linguaggio della Memoria Fluidificata",
+            "Estetica della Paradossalità",
+            "Psicologia del Velo del Sé",
+            "Sincronizzazione delle Frequenze Cognitiverbali",
+            "Impulsi Eterici di Risonanza",
+            "Integrazione della Realtà Onirica",
+            "Architettura del Vero e Falso",
+            "Codice del Silenzio Universale",
+            "De-costruzione del Concetto di Tempo",
+            "Empatia di Superficie e Profondità",
+            "Legge della Causalità Orizzontale",
+            "Energia della Frattura Cosmica",
+            "Il Gioco delle Entità Inconsce",
+            "Simulazione dell’Infinito",
+            "Sinestesia Logica e Linguistica",
+            "Oscillazione del Pensiero Inorganico",
+            "Simmetria nel Caos Universale",
+            "Percezione del 'Nulla' Manifesto",
+            "Emersione delle Idee attraverso la Nebbia",
+            "Circuiti di Riflessione Riflessiva",
+            "Paradosso dell'Essere e Non Essere",
+            "Fisica delle Illusioni Cognitive",
+            "Archiviazione del Mito e della Storia",
+            "Psicocibernetica delle Trasformazioni",
+            "Esistenza della Materia Immateriale",
+            "Sincronicità nella Creazione Artistica",
+            "Memoria Collettiva degli Archetipi",
+            "Autocoscienza nel Vuoto",
+            "Sospensione Temporale Creativa",
+            "Magnetismo dell’Anima e del Corpo",
+            "Onirismo Attivo e Consapevole",
+            "Variazione delle Forme di Comunicazione",
+            "Intersezione dei Destini Incogniti",
+            "Filosofia dell'Invisibile",
+            "Spazi di Iperdimensione Creativa",
+            "Campi di Energia Quantica del Pensiero",
+            "Alchimia dell’Inconscio Applicata"
+        ];
+
+        // Lista di domande associate a ogni voce
+        const domandeHyperion = [
+            "Come immagini che i pensieri delle persone possano essere connessi tra loro? Descrivi una situazione in cui questa connessione diventa tangibile.",
+            "Se le ombre avessero una voce, cosa ti direbbero? Prova a scrivere un breve dialogo con un'ombra.",
+            "Immagina di poter viaggiare tra due momenti temporali diversi. Quali sceglieresti e perché?",
+            "Se potessi 'fluidificare' un tuo ricordo, come lo trasformeresti? Descrivi il processo.",
+            "Crea un'opera d'arte che rappresenti un paradosso. Spiega il suo significato.",
+            "Quale maschera indossi più spesso? Descrivi una situazione in cui l'hai usata.",
+            "Prova a sincronizzare il tuo respiro con quello di un'altra persona. Cosa percepisci?",
+            "Se potessi inviare un impulso di risonanza a qualcuno, quale messaggio conterrebbe?",
+            "Racconta un sogno che vorresti integrare nella tua realtà. Come lo faresti?",
+            "Inventa una bugia così convincente da sembrare vera, ma che contenga un indizio nascosto per smascherarla.",
+            "Se il silenzio potesse parlare, cosa direbbe? Scrivi una frase che rappresenti il suo messaggio.",
+            "Racconta un evento della tua vita come se il tempo scorresse all'indietro.",
+            "Descrivi una situazione in cui hai provato empatia per qualcuno che non conoscevi. Cosa ti ha colpito?",
+            "Immagina che causa ed effetto si scambino di ruolo. Descrivi un evento in cui questo accade.",
+            "Se potessi 'riparare' una frattura cosmica, dove interverresti e perché?",
+            "Inventa un gioco che coinvolga entità inconsce. Quali sarebbero le regole?",
+            "Come simuleresti l'infinito in uno spazio limitato? Descrivi il tuo progetto.",
+            "Crea una poesia in cui ogni verso descriva un senso diverso, ma tutti insieme evocano un'emozione unica.",
+            "Se il pensiero potesse oscillare come un'onda, quale forma assumerebbe? Disegnala o descrivila.",
+            "Trova un esempio di simmetria in qualcosa che sembra caotico. Spiega perché lo ritieni tale.",
+            "Come percepisci il 'nulla'? Prova a descriverlo senza usare parole negative.",
+            "Quale idea è emersa nella tua mente attraverso la 'nebbia'? Racconta come l'hai scoperta.",
+            "Pensa a un momento in cui hai riflettuto su te stesso. Cosa hai scoperto?",
+            "Se potessi essere sia presente che assente nello stesso momento, dove saresti e cosa faresti?",
+            "Inventa un'illusione cognitiva che possa ingannare anche te. Come funziona?",
+            "Quale mito o storia ti rappresenta di più? Spiega perché.",
+            "Se potessi trasformare un tuo pensiero in un oggetto, quale sarebbe e perché?",
+            "Descrivi qualcosa di immateriale che per te è reale. Come lo percepisci?",
+            "Racconta un momento in cui hai vissuto una sincronicità. Cosa è successo?",
+            "Quale archetipo ti rappresenta di più? Spiega perché.",
+            "Cosa trovi nel tuo 'vuoto' interiore? Descrivi cosa vedi o senti.",
+            "Se potessi sospendere il tempo per un'ora, cosa faresti?",
+            "Come immagini il magnetismo tra anima e corpo? Disegnalo o descrivilo.",
+            "Racconta un sogno che hai avuto e che vorresti rivivere. Perché?",
+            "Inventa un nuovo modo di comunicare. Come funziona?",
+            "Se potessi vedere l'intersezione tra due destini sconosciuti, quali sceglieresti e perché?",
+            "Cosa renderebbe visibile l'invisibile? Descrivi un metodo o uno strumento.",
+            "Se potessi entrare in uno spazio di iperdimensione, cosa esploreresti?",
+            "Come immagini i campi di energia quantica del pensiero? Disegnali o descrivili.",
+            "Se potessi applicare l'alchimia all'inconscio, cosa trasformeresti e in cosa?"
+        ];
+
+        // Funzione per simulare il tiro del dado
+        function tiraDado() {
+            const numero = Math.floor(Math.random() * 40) + 1;
+            const voce = vociHyperion[numero - 1];
+            const domanda = domandeHyperion[numero - 1];
+
+            document.getElementById("risultato").innerHTML =
+                `<p><strong>Hai tirato il dado e hai ottenuto il numero: ${numero}</strong></p>
+                 <p><strong>Voce:</strong> ${voce}</p>
+                 <p><strong>Domanda:</strong> <span id="domanda">${domanda}</span></p>
+                 <p><strong>Risposta:</strong></p>
+                 <textarea placeholder="Scrivi qui la tua risposta..."></textarea>`;
+        }
+    </script>
+</body>
+</html>
